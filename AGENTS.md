@@ -22,6 +22,8 @@ hold the same data.
   is set; it creates a database named with process id plus a random suffix and
   drops it at the end. `test/tls.test.ts` runs when that URL and
   `KEIKO_TEST_CA_CERT` are both set; it does not create a database.
+- `scripts/ci/no-skips.ts`: the test reporter that makes `pnpm test:ci` fail on
+  a skipped suite. CI runs it against the database `pnpm db` starts.
 - `Dockerfile`: one image with the server, the seed command, the TLS
   generator and `compose.yaml`.
 - `deploy/tenkai.toml`: the tenkai host product. Its install reads the compose
@@ -58,6 +60,7 @@ Needs Node 22.18 or newer, pnpm, and a container runtime with compose.
 pnpm install
 pnpm typecheck
 pnpm test
+pnpm test:ci   # as CI: fails on any skipped suite; needs `pnpm db`, the test variables and flock
 pnpm up        # start the database, seed it, serve on 127.0.0.1:8787
 pnpm down
 bash scripts/validate-workflow-skills.sh

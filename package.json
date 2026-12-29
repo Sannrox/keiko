@@ -14,7 +14,8 @@
     "up": "pnpm db && pnpm seed && pnpm serve",
     "down": "docker compose down -v",
     "typecheck": "tsc --noEmit",
-    "test": "node --test 'test/*.test.ts'"
+    "test": "node --test 'test/*.test.ts'",
+    "test:ci": "node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./scripts/ci/no-skips.ts --test-reporter-destination=stdout 'test/*.test.ts'"
   },
   "dependencies": { "pg": "^8.13.1" },
   "devDependencies": { "@types/node": "^24.0.0", "@types/pg": "^8.11.10", "typescript": "^5.8.0" }
