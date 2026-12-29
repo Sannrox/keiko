@@ -224,6 +224,18 @@ The last commands also run `test/db.test.ts` and, with `KEIKO_TEST_CA_CERT`,
 server and drop it; the caller supplies the server. The TLS file talks to the
 supplied server and does not create a database.
 
+CI runs every suite against the database `pnpm db` starts, and fails if one is
+skipped. To run the same locally:
+
+```sh
+pnpm db
+KEIKO_TEST_DATABASE_URL=postgres://keiko:keiko@127.0.0.1:54329/erp KEIKO_TEST_CA_CERT=tls/ca.crt pnpm test:ci
+```
+
+`test/https.test.ts` needs `openssl` and `flock` on the host. macOS ships no
+`flock`; without it that suite is skipped, so `pnpm test:ci` fails there even
+when every other suite passes.
+
 To release, bump the version in `package.json`, both files under `deploy/`,
 and every `ghcr.io/sannrox/keiko` image tag they install, together with a
 `CHANGELOG.md` section. Merge, then push the signed tag `v<version>`. The

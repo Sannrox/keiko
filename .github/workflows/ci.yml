@@ -22,7 +22,11 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
-      - run: pnpm test
+      - run: pnpm db
+      - run: pnpm test:ci
+        env:
+          KEIKO_TEST_DATABASE_URL: postgres://keiko:keiko@127.0.0.1:54329/erp
+          KEIKO_TEST_CA_CERT: tls/ca.crt
 
   agent-kit:
     runs-on: ubuntu-latest
